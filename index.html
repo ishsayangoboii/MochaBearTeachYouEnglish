@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPM English Quest: Health & Environment</title>
+  <style>
+    :root {
+      --primary: #7c5841;
+      --primary-dark: #5c3d2e;
+      --secondary: #9c7a63;
+      --bg-start: #f7f1e8;
+      --bg-end: #ece0d1;
+      --card: #fffdf9;
+      --surface: #f5ede3;
+      --text: #3e2c23;
+      --muted: #7d675b;
+      --danger: #b84a39;
+      --success: #5a7d5c;
+      --warning: #b87d3b;
+      --border: #dfd0c0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 14px 35px rgba(92, 61, 46, 0.1);
+      padding: 36px;
+      border: 2px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.85rem;
+      text-align: center;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 26px;
+      font-size: 0.96rem;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .input-group {
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 380px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fffdf9;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(124, 88, 65, 0.2);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-type {
+      background: #e6d5c3;
+      color: var(--primary-dark);
+    }
+
+    .badge-attempts {
+      background: #f3e2ce;
+      color: #8c5220;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin: 16px 0 22px;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #efe3d4;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    .option-btn.correct {
+      background: #e3ede2;
+      border-color: var(--success);
+      color: #2f4a31;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: #f5e1de;
+      border-color: var(--danger);
+      color: #7d2c20;
+    }
+
+    .fill-area {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-box {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-weight: 500;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .feedback-box.success {
+      display: block;
+      background: #e3ede2;
+      color: #2f4a31;
+      border: 1px solid #b5ccb3;
+    }
+
+    .feedback-box.retry {
+      display: block;
+      background: #f7ebd9;
+      color: #875522;
+      border: 1px solid #e3c69f;
+    }
+
+    .feedback-box.fail {
+      display: block;
+      background: #f5e1de;
+      color: #7d2c20;
+      border: 1px solid #deb0a8;
+    }
+
+    .next-wrap {
+      margin-top: 22px;
+      text-align: right;
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    tr.highlight-user {
+      background: #f2e4d3;
+      font-weight: 700;
+    }
+
+    .summary-stats {
+      display: flex;
+      justify-content: space-around;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 16px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- START SCREEN -->
+    <div id="start-screen" class="screen active">
+      <h1>☕ SPM English Quest</h1>
+      <p class="subtitle">Form 5 Grammar & Vocabulary • Topic: Health & Environment</p>
+      <div class="input-group">
+        <p>Enter your username to start the 15-task challenge:</p>
+        <input type="text" id="username-input" placeholder="e.g., Aiman_5Sains" maxlength="20" />
+      </div>
+      <div style="text-align: center;">
+        <button class="btn" onclick="startGame()">Start Game</button>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen" class="screen">
+      <div class="top-bar">
+        <span>👤 <span id="display-user">Player</span></span>
+        <span>Task <span id="q-number">1</span> / 15</span>
+        <span class="badge badge-type" id="q-type">Multiple Choice</span>
+        <span class="badge badge-attempts">Attempts Left: <span id="attempts-left">2</span></span>
+        <span>Score: <span id="score-display">0</span></span>
+      </div>
+
+      <div class="question-text" id="question-text"></div>
+      <div id="answer-area"></div>
+      <div id="feedback-box" class="feedback-box"></div>
+
+      <div class="next-wrap" id="next-wrap">
+        <button class="btn btn-secondary" onclick="nextQuestion()">Next Question ➔</button>
+      </div>
+    </div>
+
+    <!-- RESULT & LEADERBOARD SCREEN -->
+    <div id="result-screen" class="screen">
+      <h1>🏆 Quest Completed!</h1>
+      <p class="subtitle">Well done, <strong id="final-user"></strong>! Here is your performance summary.</p>
+
+      <div class="summary-stats">
+        <div>
+          <div class="stat-num" id="final-score">0 / 15</div>
+          <div>Correct Answers</div>
+        </div>
+        <div>
+          <div class="stat-num" id="final-wrong">0</div>
+          <div>Incorrect Answers</div>
+        </div>
+        <div>
+          <div class="stat-num" id="final-rank">#1</div>
+          <div>Your Ranking</div>
+        </div>
+      </div>
+
+      <h3>📊 Overall Class Leaderboard</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Username</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn" onclick="resetGame()">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        type: "Multiple Choice",
+        question: "1. [Grammar] If people ______ more rubbish into rivers, the water will become too polluted for aquatic life.",
+        options: ["A. throw", "B. threw", "C. had thrown", "D. are throwing"],
+        answer: "A. throw",
+        explanation: "First conditional uses Simple Present ('throw') in the 'if' clause."
+      },
+      {
+        type: "Multiple Choice",
+        question: "2. [Vocabulary] Eating a balanced diet and exercising regularly can help ______ the risk of getting heart disease.",
+        options: ["A. increase", "B. reduce", "C. cause", "D. ignore"],
+        answer: "B. reduce",
+        explanation: "'Reduce' means to make smaller or lower."
+      },
+      {
+        type: "Multiple Choice",
+        question: "3. [Grammar] Thousands of plastic bottles ______ every day by students at the school canteen.",
+        options: ["A. use", "B. are using", "C. are used", "D. have used"],
+        answer: "C. are used",
+        explanation: "Present passive voice ('are used') is needed because plastic bottles receive the action."
+      },
+      {
+        type: "Multiple Choice",
+        question: "4. [Vocabulary] We should bring our own ______ shopping bags to the supermarket instead of using single-use plastic bags.",
+        options: ["A. disposable", "B. reusable", "C. fragile", "D. harmful"],
+        answer: "B. reusable",
+        explanation: "'Reusable' bags can be used multiple times to reduce plastic waste."
+      },
+      {
